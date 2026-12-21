@@ -142,7 +142,7 @@ body.quiz .ans:not(.show):after{content:"Tap to reveal";position:absolute}
 .sc-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.sc-row .lbl{width:210px}.sc-row .tr{flex:1;height:12px;background:#e8ecf4;border-radius:8px;overflow:hidden}.sc-row .tr i{display:block;height:100%;background:var(--blue)}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}.chk input{margin-top:4px}
 .big{font:800 34px var(--f-d);color:var(--blue)}
-.cover .hint{margin-top:14px;font-size:13px;color:#46526b}
+.cover .hint{margin-top:14px;font-size:13px;color:rgba(255,255,255,.82)}
 .cover .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 html[data-theme=dark]{filter:invert(.92) hue-rotate(180deg);background:#fff}
 html[data-theme=dark] img,html[data-theme=dark] video{filter:invert(1) hue-rotate(180deg)}
