@@ -137,3 +137,5 @@ svg.dg text{font-family:var(--f-b);fill:var(--ink);font-size:13px}svg.dg .t2{fil
 .tbl.st thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tbl.st,.tbl.st tbody,.tbl.st tr,.tbl.st td{display:block}.tbl.st tr{padding:12px 0;border-bottom:1px solid var(--line)}.tbl.st td{border:0;padding:3px 0}.tbl.st td:not(:first-child):before{content:attr(data-l) ": ";font-weight:600;color:var(--ink2)}.tbl.st td:first-child{font-size:17px;font-weight:600}}
 @media print{.bar,nav.toc,.lab,.overlay,.pn,.hero{display:none!important}.wrap{display:block}.chap[hidden]{display:block!important;break-before:page}body{font-size:12px;background:#fff}.q,.call,.fig{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+main{overflow-x:clip}
+@media(min-width:941px) and (max-width:1240px){.stage .world{zoom:.84}.hero h1{font-size:46px}}
