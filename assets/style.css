@@ -139,3 +139,4 @@ svg.dg text{font-family:var(--f-b);fill:var(--ink);font-size:13px}svg.dg .t2{fil
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 main{overflow-x:clip}
 @media(min-width:941px) and (max-width:1240px){.stage .world{zoom:.84}.hero h1{font-size:46px}}
+@media(max-width:860px){.pt{display:none}.bar .tools{margin-left:auto}}
