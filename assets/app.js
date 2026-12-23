@@ -38,7 +38,7 @@ $$('section.chap').forEach(function(ch){
   var sec=h.closest('.sec,.call,.card,.fig,section')||h;
   if(!h.id)h.id='h-'+ch.id+'-'+idx.length;
   idx.push({id:h.id,t:h.textContent.trim(),x:(sec.textContent||'').replace(/\s+/g,' ').slice(0,600),c:'Ch '+num+' · '+cn})});
- $$('.q',ch).forEach(function(q){idx.push({id:q.id,t:$('h4',q).textContent.trim(),x:q.textContent.replace(/\s+/g,' '),c:'Ch '+num+' · '+$('.qb',q).textContent.replace(/\u00a0/g,' ')})});
+ $$('.q',ch).forEach(function(q){idx.push({id:q.id,t:$('h4',q).textContent.trim(),x:q.textContent.replace(/\s+/g,' '),c:'Ch '+num+' · '+$('.qb',q).textContent})});
 });
 function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function search(){
@@ -58,7 +58,7 @@ $('#sres').addEventListener('click',function(e){var a=e.target.closest('a');if(!
 function openSearch(){open('ov-search');$('#sbox').focus();search()}
 $('#searchbtn').addEventListener('click',openSearch);
 /* flashcards */
-var cards=$$('.q').map(function(q){return {code:q.id.slice(2),lab:$('.qb',q).textContent.replace(/\u00a0/g,' '),t:$('h4',q).textContent,s:$('.scn',q).textContent,
+var cards=$$('.q').map(function(q){return {code:q.dataset.code,lab:$('.qb',q).textContent.replace(/\u00a0/g,' '),t:$('h4',q).textContent,s:$('.scn',q).textContent,
  a:$('.a1',q).textContent,w:$('.why',q).textContent,ch:'ch'+(q.closest('section.chap').id.slice(2))}});
 var deck=[],pos=0,flipped=false;
 function mkDeck(){var m=$('#fc-mode').value,ser=$('#fc-ser').value;
@@ -76,7 +76,7 @@ $('#fc-know').addEventListener('click',function(){if(!deck.length)return;var c=d
 ['fc-mode','fc-ser','fc-shuf'].forEach(function(i){$('#'+i).addEventListener('change',mkDeck)});
 $('#cardsbtn').addEventListener('click',function(){open('ov-cards');mkDeck()});
 /* scorecard */
-var chs=$$('section.chap').map(function(c){return {id:c.id,t:$('h2',c).textContent,q:$$('.q',c).map(function(q){return q.id.slice(2)})}});
+var chs=$$('section.chap').map(function(c){return {id:c.id,t:$('h2',c).textContent,q:$$('.q',c).map(function(q){return q.dataset.code})}});
 var CHK=['I can explain the difference between a foundation model, RAG and fine-tuning in one minute.','I can name the 3 discovery questions that expose data readiness.','I know how to cost an LLM use case (tokens, traffic, caching) on a napkin.','I can describe agent guardrails: separate agents, identity, gateway, least privilege.','I can explain drift vs skew and how to monitor each.','I can map each CXO (CEO, CFO, CIO, CDO, CISO, COO, CHRO) to their top worry.','I can run a 30-minute discovery call using a structured agenda.','I can suggest a small pilot with a measurable success metric.'];
 $('#scbtn').addEventListener('click',function(){open('ov-score');renderScore()});
 function renderScore(){
@@ -100,5 +100,4 @@ document.addEventListener('keydown',function(e){
  if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch()}
  else if(e.key==='d')$('#themebtn').click();else if(e.key==='z')qb.click();else if(e.key==='f')$('#cardsbtn').click();else if(e.key==='s')$('#scbtn').click();
 });
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();

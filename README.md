@@ -1,6 +1,6 @@
 # Google Cloud AI & ML Presales Guide
 
-An interactive, offline-friendly study handbook for Google Cloud AI and ML: 15 chapters with plain-language explanations, diagrams, 85 practice questions with answers, flashcards, full-text search, a progress scorecard, dark mode, and a CXO conversation playbook.
+An interactive study handbook for Google Cloud AI and ML: 16 chapters with plain-language explanations, diagrams, 93 practice questions with answers, flashcards, full-text search, a progress scorecard, dark mode, and a CXO conversation playbook.
 
 Static site, no build step or dependencies. Open `index.html` or serve the folder.
 
